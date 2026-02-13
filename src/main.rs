@@ -119,7 +119,7 @@ fn parse_config() -> Result<Config, Box<dyn Error>> {
 
 fn check_url(url: &str, regexes: &[Regex]) -> Option<(String, String, usize)> {
     for (idx, re) in regexes.iter().enumerate() {
-        if let Some(capture) = re.captures(url) {
+        if let Some(capture) = re.captures(url.trim()) {
             if let Some(id_match) = capture.get(1) {
                 let id = id_match.as_str().to_string();
                 if let Some(track_id_match) = capture.get(2) {
